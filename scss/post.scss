@@ -1,32 +1,37 @@
 /*#region*///RESET
 
-// Variables globales de color
-:root {
-    --color-area: hsl(213, 58%, 50%);
-    --color-area-1: hsl(213, 58%, 60%);
-    --color-area-2: hsl(213, 58%, 70%);
-    --color-area-3: hsl(213, 57%, 95%);
-    --color-area-4: hsl(213, 58%, 30%);
-    --color-area-5: hsla(213, 58%, 50%, 0.8);
-    --color-area-6: hsla(213, 58%, 30%, 0.5);
+// ==========================================================================
+// 1. MIXIN GENERADOR DE ESCALA DE COLOR (Compatible con Moodle 5.3 / scssphp)
+// ==========================================================================
+@mixin area-colors($area-color, $sat-tint: -15%, $dark: -23%) {
+    $area-dark: scale-color($area-color, $lightness: $dark);
 
+    --color-area: #{$area-color};
+    --color-area-1: #{scale-color($area-color, $saturation: $sat-tint, $lightness: 20%)};
+    --color-area-2: #{scale-color($area-color, $saturation: $sat-tint, $lightness: 60%)};
+    --color-area-3: #{scale-color($area-color, $saturation: $sat-tint, $lightness: 88%)};
+    --color-area-4: #{$area-dark};
+    --color-area-5: #{rgba($area-color, 0.8)};
+    --color-area-6: #{rgba($area-dark, 0.5)};
+}
+
+// ==========================================================================
+// 2. VARIABLES GLOBALES POR DEFECTO
+// ==========================================================================
+:root {
+    @include area-colors(#3678c9);
     color-scheme: light dark;
 }
 
-// Aplicación de estilos por categoría
+// ==========================================================================
+// 3. APLICACIÓN DE COLORES POR CATEGORÍA DE CURSO
+// ==========================================================================
 .category {
-
     // Antropología
     &-2811,
     &-2971,
     &-97 {
-        --color-area: hsl(6, 80%, 30%);
-        --color-area-1: hsl(6, 44%, 44%);
-        --color-area-2: hsl(6, 34%, 72%);
-        --color-area-3: hsl(7, 35%, 93%);
-        --color-area-4: hsl(6, 80%, 20%);
-        --color-area-5: hsla(6, 80%, 30%, 0.8);
-        --color-area-6: hsla(6, 80%, 20%, 0.5);
+        @include area-colors(hsl(6, 80%, 30%));
     }
 
     // Bioética y Derecho
@@ -38,13 +43,7 @@
     &-2571,
     &-3,
     &-17 {
-        --color-area: hsl(95, 59%, 44%);
-        --color-area-1: hsl(95, 46%, 55%);
-        --color-area-2: hsl(95, 46%, 77%);
-        --color-area-3: hsl(96, 47%, 93%);
-        --color-area-4: hsl(95, 59%, 34%);
-        --color-area-5: hsla(95, 59%, 44%, 0.8);
-        --color-area-6: hsla(95, 59%, 34%, 0.5);
+        @include area-colors(hsl(95, 59%, 44%));
     }
 
     // Ciencias Sociales y Salud
@@ -61,54 +60,28 @@
     &-3041,
     &-3721,
     &-29 {
-        --color-area: hsl(202, 36%, 54%);
-        --color-area-1: hsl(202, 36%, 63%);
-        --color-area-2: hsl(201, 36%, 82%);
-        --color-area-3: hsl(201, 36%, 93%);
-        --color-area-4: hsl(202, 31%, 43%);
-        --color-area-5: hsla(202, 36%, 54%, 0.8);
-        --color-area-6: hsla(202, 31%, 43%, 0.5);
+        @include area-colors(hsl(202, 36%, 54%));
     }
 
     // Comunicación y Cultura
     &-2651,
     &-3141,
     &-5 {
-        --color-area: hsl(0, 77%, 41%);
-        --color-area-1: hsl(0, 54%, 53%);
-        --color-area-2: hsl(0, 53%, 76%);
-        --color-area-3: hsl(0, 53%, 94%);
-        --color-area-4: hsl(0, 77%, 31%);
-        --color-area-5: hsla(0, 77%, 41%, 0.8);
-        --color-area-6: hsla(0, 77%, 31%, 0.5);
+        @include area-colors(hsl(0, 77%, 41%));
     }
 
     // Doctorado
-
     &-2761,
     &-3371,
     &-15 {
-        --color-area: hsl(43, 29%, 51%);
-        --color-area-1: hsl(43, 29%, 61%);
-        --color-area-2: hsl(43, 28%, 80%);
-        --color-area-3: hsl(43, 28%, 93%);
-        --color-area-4: hsl(43, 29%, 41%);
-        --color-area-5: hsla(43, 29%, 51%, 0.8);
-        --color-area-6: hsla(43, 29%, 41%, 0.5);
+        @include area-colors(hsl(43, 29%, 51%));
     }
-
 
     // Educación
     &-2621,
     &-3111,
     &-7 {
-        --color-area: hsl(167, 24%, 50%);
-        --color-area-1: hsl(168, 24%, 60%);
-        --color-area-2: hsl(167, 24%, 80%);
-        --color-area-3: hsl(166, 25%, 93%);
-        --color-area-4: hsl(167, 24%, 40%);
-        --color-area-5: hsla(167, 24%, 50%, 0.8);
-        --color-area-6: hsla(167, 24%, 40%, 0.5);
+        @include area-colors(hsl(167, 24%, 50%));
     }
 
     // Estado y Políticas Públicas
@@ -117,13 +90,7 @@
     &-2781,
     &-3151,
     &-19 {
-        --color-area: hsl(201, 67%, 30%);
-        --color-area-1: hsl(200, 37%, 44%);
-        --color-area-2: hsl(200, 29%, 72%);
-        --color-area-3: hsl(203, 30%, 90%);
-        --color-area-4: hsl(201, 67%, 20%);
-        --color-area-5: hsla(201, 67%, 30%, 0.8);
-        --color-area-6: hsla(201, 67%, 20%, 0.5);
+        @include area-colors(hsl(201, 67%, 30%));
     }
 
     // Estudios Latinoamericanos
@@ -136,13 +103,7 @@
     &-3441,
     &-611,
     &-1651 {
-        --color-area: hsl(351, 80%, 52%);
-        --color-area-1: hsl(351, 81%, 62%);
-        --color-area-2: hsl(351, 80%, 81%);
-        --color-area-3: hsl(351, 80%, 95%);
-        --color-area-4: hsl(351, 74%, 42%);
-        --color-area-5: hsla(351, 80%, 52%, 0.8);
-        --color-area-6: hsla(351, 74%, 42%, 0.5);
+        @include area-colors(hsl(351, 80%, 52%));
     }
 
     // Estudios Políticos y Lenguas Extranjeras
@@ -152,16 +113,10 @@
     &-3181,
     &-27,
     &-47 {
-        --color-area: hsl(206, 58%, 51%);
-        --color-area-1: hsl(206, 58%, 61%);
-        --color-area-2: hsl(206, 58%, 80%);
-        --color-area-3: hsl(207, 59%, 95%);
-        --color-area-4: hsl(206, 58%, 41%);
-        --color-area-5: hsla(206, 58%, 51%, 0.8);
-        --color-area-6: hsla(206, 58%, 41%, 0.5);
+        @include area-colors(hsl(206, 58%, 51%));
     }
 
-    // Estudios Sociales Agrarios y Desarrollo - Cambio climatico
+    // Estudios Sociales Agrarios y Desarrollo - Cambio climático
     &-2701,
     &-3391,
     &-2731,
@@ -173,13 +128,7 @@
     &-3121,
     &-3341,
     &-3271 {
-        --color-area: hsl(35, 91%, 52%);
-        --color-area-1: hsl(35, 91%, 62%);
-        --color-area-2: hsl(35, 92%, 81%);
-        --color-area-3: hsl(35, 92%, 94%);
-        --color-area-4: hsl(35, 84%, 42%);
-        --color-area-5: hsla(35, 91%, 52%, 0.8);
-        --color-area-6: hsla(35, 84%, 42%, 0.5);
+        @include area-colors(hsl(35, 91%, 52%));
     }
 
     // Juventud y Relaciones del Trabajo
@@ -189,13 +138,7 @@
     &-3361,
     &-74,
     &-13 {
-        --color-area: hsl(182, 70%, 40%);
-        --color-area-1: hsl(182, 46%, 52%);
-        --color-area-2: hsl(181, 46%, 76%);
-        --color-area-3: hsl(182, 48%, 93%);
-        --color-area-4: hsl(182, 70%, 30%);
-        --color-area-5: hsla(182, 70%, 40%, 0.8);
-        --color-area-6: hsla(182, 70%, 30%, 0.5);
+        @include area-colors(hsl(182, 70%, 40%));
     }
 
     // Relaciones Internacionales
@@ -204,65 +147,33 @@
     &-3261,
     &-3251,
     &-191 {
-        --color-area: hsl(272, 27%, 42%);
-        --color-area-1: hsl(272, 20%, 54%);
-        --color-area-2: hsl(274, 19%, 77%);
-        --color-area-3: hsl(273, 19%, 93%);
-        --color-area-4: hsl(271, 27%, 33%);
-        --color-area-5: hsla(272, 27%, 42%, 0.8);
-        --color-area-6: hsla(272, 27%, 32%, 0.5);
+        @include area-colors(hsl(272, 27%, 42%));
     }
 
     // Psicología del Conocimiento y Aprendizaje
     &-2711,
     &-3171,
     &-1621 {
-        --color-area: hsl(330, 36%, 41%);
-        --color-area-1: hsl(330, 25%, 53%);
-        --color-area-2: hsl(330, 25%, 76%);
-        --color-area-3: hsl(328, 25%, 93%);
-        --color-area-4: hsl(331, 36%, 31%);
-        --color-area-5: hsla(330, 36%, 41%, 0.8);
-        --color-area-6: hsla(331, 36%, 31%, 0.5);
+        @include area-colors(hsl(330, 36%, 41%));
     }
 
-    // Género,Sociedad y Políticas
+    // Género, Sociedad y Políticas
     &-3211,
     &-2451 {
-        --color-area: hsl(48, 98%, 55%);
-        --color-area-1: hsl(48, 98%, 64%);
-        --color-area-2: hsl(48, 98%, 82%);
-        --color-area-3: hsl(48, 100%, 92%);
-        --color-area-4: hsl(48, 80%, 44%);
-        --color-area-5: hsla(48, 98%, 55%, 0.8);
-        --color-area-6: hsla(48, 80%, 44%, 0.5);
+        @include area-colors(hsl(48, 98%, 55%));
     }
-
 
     // Programa Educación a Distancia
     &-3011,
     &-3311,
     &-3001 {
-        --color-area: #db4129;
-        --color-area-1: hsl(8, 71%, 61%);
-        --color-area-2: hsl(8, 72%, 80%);
-        --color-area-3: hsl(8, 72%, 95%);
-        --color-area-4: hsl(8, 68%, 41%);
-        --color-area-5: hsla(8, 71%, 51%, 0.8);
-        --color-area-6: hsla(8, 68%, 41%, 0.5);
+        @include area-colors(#db4129);
     }
-
 
     // Ministerio de Trabajo
     &-3491,
     &-3481 {
-        --color-area: hsl(196, 83%, 57%);
-        --color-area-1: hsl(196, 83%, 65%);
-        --color-area-2: hsl(196, 82%, 83%);
-        --color-area-3: hsl(195, 82%, 95%);
-        --color-area-4: hsl(196, 63%, 45%);
-        --color-area-5: hsla(196, 83%, 57%, 0.8);
-        --color-area-6: hsla(196, 63%, 45%, 0.5);
+        @include area-colors(hsl(196, 83%, 57%));
     }
 }
 
@@ -1656,6 +1567,24 @@ form#login {
 @include media-breakpoint-up(md) {
     #page.drawers {
         --gflacso-footer-outset: 3rem;
+    }
+}
+
+// En Boost 5.3 actualizado, cada cajón abierto elimina el margen interior de su lado.
+@if function-exists(drawer-right-anchor) {
+    @include media-breakpoint-up(lg) {
+        .pagelayout-standard #page.drawers,
+        body.limitedwidth #page.drawers {
+            --gflacso-footer-outset: #{$drawer-toggle-reserve};
+        }
+
+        #page.drawers.show-drawer-left > #page-footer.nova-foot {
+            margin-left: 0;
+        }
+
+        #page.drawers.show-drawer-right > #page-footer.nova-foot {
+            margin-right: 0;
+        }
     }
 }
 
@@ -3180,6 +3109,342 @@ ul.onetopic {
 
 /*#endregion*/
 
+/*#region*/
+//Formato Flexible y Multitopico
+
+/* enlace retro formato flexible */
+
+.format-flexsections .header.backto {
+    margin-bottom: 1.5em;
+    border: 1px solid $gray-500;
+    padding: 0.5rem;
+    width: fit-content;
+    border-radius: 15px;
+    background-color: $gray-100;
+    position: relative;
+
+    &:hover {
+        background-color: var(--color-area-3);
+        border-color: var(--color-area);
+    }
+
+    .icon {
+        margin: 0;
+    }
+
+    a {
+        &:after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        &:hover {
+            text-decoration: none;
+        }
+    }
+}
+
+@media (min-width: 768px) {
+    #page.drawers .flexsections-activity-page-navigate-back {
+        padding-inline: 0;
+    }
+}
+
+/* Secciones formatos flexible y multitopico */
+.course-content ul.flexsections,
+.course-content ul.multitopic {
+    li.section {
+        padding: 1rem;
+        border: 1px solid $gray-300;
+        border-radius: 1rem;
+        margin: 5px 0 0;
+
+        h3 {
+            font-family: $font-family-condensed !important;
+        }
+
+        &.hidden {
+            background-color: $gray-100;
+        }
+    }
+}
+
+/* Formato multitopico */
+
+body.format-multitopic div#course-header>div#course-header-banner[style^="background-image: url('https:"]>div#course-header-banner-text {
+    visibility: hidden;
+}
+
+@keyframes desplegarMenuHorizontal {
+	0% {
+		transform: translateY(-100%);
+		opacity: 0;
+	}
+	100% {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+//Imagen resúmenes secciones
+
+.course-section .summarytext img {
+    border-radius: .25rem;
+}
+
+@media (min-width: 576px) {
+    #page-course-view-multitopic {
+        #page.drawers .main-inner {
+            margin-top: 15px;
+        }
+    }
+}
+
+.format-multitopic #course-header-banner {
+    min-height: 130px;
+}
+
+// Subsecciones
+.activity.subsection>.activity-item {
+    border: none;
+}
+
+.activity.subsection .section .section-item {
+    border: 1px solid $gray-300;
+}
+
+.activity.subsection .section:has(.section-item) {
+    border: none;
+    padding: 0;
+}
+
+/*
+  Código desarrollado por:
+  Iván Castiblanco Ramírez
+  Email: ivan.castiblanco@gmail.com
+  Buenos Aires, Argentina
+  2026
+*/
+
+@media (min-width: 768px) {
+    .format-multitopic {
+        .course-section-tabs:has(.tab_level_1) {
+            .nav-tabs:first-of-type:after {
+                content: "";
+                font-family: "FontAwesome";
+                position: absolute;
+                bottom: 80px;
+                left: 50%;
+                transform: translateX(-50%);
+                color: var(--color-area);
+                font-size: 2em;
+            }
+        }
+
+        .course-section-tabs {
+            margin-bottom: 2em;
+            position: relative;
+
+            .icon {
+                margin: 0;
+            }
+
+            .nav-tabs {
+                border: none;
+                gap: 8px;
+
+                &:first-of-type,
+                &:last-of-type {
+                    border: 2px solid var(--color-area) !important;
+                    border-radius: 10px;
+                    padding-inline: 1em;
+                    padding-block: 1.2em 0.8em;
+                }
+
+                &:last-of-type:has(.tab_level_1) {
+                    background-color: var(--color-area-3);
+                }
+            }
+
+            .nav-item.tab_level_0 {
+                .nav-link {
+                    border: 2px solid var(--color-area-4) !important;
+                    border-radius: 40px;
+                    margin: 0;
+                    overflow: visible;
+                    background-color: $white !important;
+                    display: inline-block !important;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    color: $black;
+
+                    :hover {
+                        color: $white;
+                    }
+
+                    &.active,
+                    &:hover,
+                    &:focus {
+                        background-color: var(--color-area-4) !important;
+                        border: 2px solid var(--color-area-4) !important;
+                        margin-top: 0 !important;
+                        padding-block: 0.5rem !important;
+                        color: $white !important;
+                    }
+                }
+            }
+        }
+
+        .course-section-tabs {
+            .nav-item.tab_level_1 {
+                .nav-link {
+                    border-radius: 8px;
+                    border: 2px solid var(--color-area) !important;
+                    background-color: $white !important;
+                    color: $black;
+
+                    :hover {
+                        color: $white;
+                    }
+
+                    @media (min-width: 768px) {
+                        margin-block: 0 !important;
+                    }
+
+                    &.active,
+                    &:hover,
+                    &:focus {
+                        border: 2px solid var(--color-area) !important;
+                        background-color: var(--color-area) !important;
+                        color: $white !important;
+                        margin-top: 0 !important;
+                        padding-block: 0.5rem !important;
+                    }
+                }
+            }
+
+            .nav-item.tab_level_1 {
+                .nav-link[title="Añadir página"] {
+                    border-radius: 40px !important;
+                    border: 2px solid $red !important;
+                    color: $red !important;
+                    padding: 0.5rem 0.7rem;
+
+                    &.active,
+                    &:hover,
+                    &:focus {
+                        background-color: $red !important;
+                        border: 2px solid $red !important;
+
+                    }
+                }
+            }
+
+            .nav-tabs .nav-item .nav-link .tab_content {
+                max-width: 230px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                display: inline-block;
+                vertical-align: middle;
+            }
+        }
+    }
+	.format-multitopic .course-section-tabs {
+		font-family: "Roboto Condensed";
+	}
+
+	.format-multitopic .course-section-tabs {
+		&:has(.tab_level_1) .nav-tabs:first-of-type {
+			margin-bottom: 0 !important;
+			border-radius: 10px 10px 0 0;
+			position: relative;
+			background-color: $white;
+			z-index: 1;
+
+			.nav-item {
+				z-index: 2;
+			}
+
+			&:after {
+				content: "";
+				display: block;
+				background: $white;
+				width: 1em;
+				height: 1em;
+				transform: rotate(45deg);
+				position: absolute;
+				left: 50%;
+				margin-left: -0.5em;
+				bottom: -19px;
+				border-bottom: 2px solid var(--color-area) !important;
+				border-right: 2px solid var(--color-area) !important;
+			}
+		}
+
+		.nav-tabs:nth-child(2) {
+			border-radius: 0 0 10px 10px;
+			border-top: none !important;
+			padding-top: 2rem;
+			padding-bottom: 1rem;
+			position: relative;
+			z-index: 0;
+		}
+
+		.nav-tabs:last-of-type .nav-item.tab_level_1:first-child .nav-link {
+			background-color: transparent !important;
+			border: none !important;
+			color: var(--color-area-4) !important;
+
+			&:hover,
+			&:active {
+				color: var(--color-area-4) !important;
+			}
+
+			&:after {
+				content: "";
+				font-family: "FontAwesome";
+				position: relative;
+				font-size: 0.8em;
+				margin-left: 0.5rem;
+			}
+		}
+	}
+	.format-multitopic .course-section-tabs .nav-tabs:nth-child(2) {
+		@media (prefers-reduced-motion: no-preference) {
+			animation: desplegarMenuHorizontal .6s ease-out;
+		}
+	}
+}
+
+// Onetopic organiza las pestañas hijas dentro del menú vertical.
+.format-onetopic .verticalalltabs > .tabs-wrapper .tab_level_0.haschilds {
+    > .nav-link {
+        width: 100%;
+        margin-bottom: 0 !important;
+        border-radius: 15px 15px 0 0;
+    }
+
+    .format_onetopic-subtabs {
+        padding: .5rem;
+        margin: 0 0 .5rem;
+        border: 2px solid var(--color-area-2);
+        border-radius: 0 0 10px 10px;
+
+        .nav-link {
+            width: 100%;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+    }
+}
+
 /*#region*///Formato de temas
 
 .format-topics h3.sectionname {
@@ -3219,6 +3484,18 @@ ul.onetopic {
 }
 
 /*#endregion*/
+
+#page-course-view-topics.format-topics #section-0,
+#page-course-view-topics.format-topics {
+    [data-for="sectioninfo"] {
+        &:not(:has(.no-overflow)) {
+            border: none !important;
+            padding: 0 !important;
+        }
+    }
+}
+
+
 
 /*#region*///Formato Semanal
 
@@ -4042,6 +4319,21 @@ table.mod-data-default-template {
 }
 
 /*#endregion*/
+
+.question_table {
+	width: 100%;
+	overflow-x: auto;
+
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		white-space: nowrap;
+
+		.date, .sorters {
+			white-space: wrap;
+		}
+	}
+}
 
 /*#region*///cuestionario
 
@@ -5892,6 +6184,13 @@ div.no-overflow:has(table) {
 /*#endregion*/
 
 
+.embed-responsive.embed-responsive-16by9 {
+	iframe {
+		aspect-ratio: 16/9;
+		position: static !important;
+	}
+}
+
 /*#region*///íconos
 
 .action-list .icon {
@@ -5949,6 +6248,53 @@ div.no-overflow:has(table) {
 .book_toc_numbered {
     padding-left: 2ch;
     text-indent: -2ch;
+}
+
+.path-mod-book {
+    #mod_book-chaptersnavigation {
+        margin: 0 -100px;
+        top: 35%;
+        z-index: 100;
+    }
+
+    .book_content {
+        margin: 0;
+    }
+
+    .btn-previous {
+        padding-right: 8px;
+    }
+
+    .btn-next {
+        padding-left: 8px;
+    }
+
+    .btn-previous,
+    .btn-next {
+        background: var(--color-area-3);
+        box-shadow: none;
+        color: var(--color-area);
+        line-height: 1;
+        position: relative;
+        top: 40px;
+
+        &:hover {
+            background: var(--color-area-1);
+            color: $white;
+        }
+
+        :hover {
+            color: $white;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .path-mod-book #mod_book-chaptersnavigation {
+        top: calc(100% - 500px);
+        margin: 0 -.5rem;
+        z-index: 1;
+    }
 }
 
 .path-mod-book .book_toc_bullets li {
@@ -6663,7 +7009,6 @@ img.userpicture {
     position: absolute;
     bottom: 16px;
     right: 10px;
-    background-image: url(/theme/image.php/gflacso4academic/tiny_c4l/1742241821/noun_project_icons/c4l_docard);
     background-size: 45px 45px;
     background-repeat: no-repeat;
     width: 45px;
@@ -6676,7 +7021,6 @@ img.userpicture {
     position: absolute;
     bottom: 16px;
     right: 10px;
-    background-image: url(/theme/image.php/gflacso4academic/tiny_c4l/1742241821/noun_project_icons/c4l_dontcard);
     background-size: 45px 45px;
     background-repeat: no-repeat;
     width: 45px;
@@ -6693,7 +7037,6 @@ img.userpicture {
         position: absolute;
         top: 16px;
         right: -3px;
-        background-image: url(/theme/image.php/gflacso4academic/tiny_c4l/1742241821/noun_project_icons/c4l_tip);
         background-size: 45px 45px;
         /* Cambia el tamaño de la imagen aquí */
         background-repeat: no-repeat;
@@ -6713,7 +7056,6 @@ img.userpicture {
         position: absolute;
         top: 16px;
         right: -3px;
-        background-image: url(/theme/image.php/gflacso4academic/tiny_c4l/1742241821/noun_project_icons/c4l_reminder);
         background-size: 45px 45px;
         background-repeat: no-repeat;
         width: 45px;
@@ -6731,7 +7073,6 @@ img.userpicture {
         position: absolute;
         top: 16px;
         right: -3px;
-        background-image: url(/theme/image.php/gflacso4academic/tiny_c4l/1742241821/c4l_attention);
         background-size: 45px 45px;
         background-repeat: no-repeat;
         width: 45px;
@@ -6745,7 +7086,6 @@ img.userpicture {
     position: absolute;
     bottom: 16px;
     right: -3px;
-    background-image: url(/theme/image.php/gflacso4academic/tiny_c4l/1742241821/noun_project_icons/c4l_expectedfeedback);
     background-size: 45px 45px;
     background-repeat: no-repeat;
     width: 45px;
@@ -7115,6 +7455,13 @@ img.userpicture {
 .c4l-spacer+.c4lv-pregunta {
     margin: 0 auto;
 }
+
+[class*="c4l-"]::after,
+[class*="c4lv-"]::after {
+	mask-size: 45px;
+	-webkit-mask-size: 45px;
+}
+
 
 @media only screen and (min-width: 576px) {
     .c4l-spacer+.c4lv-pregunta {
@@ -9391,11 +9738,19 @@ body .btn.local-accessibility-launcher {
 @include media-breakpoint-up(lg) {
     body:has(#page.drawers.show-drawer-right) .local-accessibility-launcher,
     body:has(#page.drawers.show-drawer-right) .local-accessibility-buttoncontainer {
-        right: calc(100% - #{$drawer-anchor-solo-right-open} + 1rem);
+        @if function-exists(drawer-right-anchor) {
+            right: calc(100% - #{drawer-right-anchor($drawer-toggle-reserve, $drawer-right-reserve)} + 1rem);
+        } @else {
+            right: calc(100% - #{$drawer-anchor-solo-right-open} + 1rem);
+        }
     }
     body:has(#page.drawers.show-drawer-left.show-drawer-right) .local-accessibility-launcher,
     body:has(#page.drawers.show-drawer-left.show-drawer-right) .local-accessibility-buttoncontainer {
-        right: calc(100% - #{$drawer-anchor-both-right} + 1rem);
+        @if function-exists(drawer-right-anchor) {
+            right: calc(100% - #{drawer-right-anchor($drawer-left-reserve, $drawer-right-reserve)} + 1rem);
+        } @else {
+            right: calc(100% - #{$drawer-anchor-both-right} + 1rem);
+        }
     }
 }
 @media (min-width: 850px) and (max-width: 991.98px) {
@@ -9414,5 +9769,40 @@ body .btn.local-accessibility-launcher {
     }
 }
 
+// Comportamientos compartidos con Cooperación, con las variables de Académico.
+#page.drawers, .drawercontent {
+    scrollbar-color: var(--color-area) $gray-200;
+    scrollbar-width: thin;
+}
+
+.drawer-toggles .drawer-toggler .btn:focus-visible {
+    outline: 2px solid var(--color-area-4);
+    outline-offset: 2px;
+}
+
+.filemanager-toolbar .btn:hover,
+.simplesearchform .btn:hover,
+.local-mail .btn.btn-secondary:hover {
+    transform: none;
+    box-shadow: none !important;
+}
+
+.activity-item .activity-altcontent .card {
+    container-type: inline-size;
+}
+
+@container (max-width: 576px) {
+    .activity-altcontent .card .row > [class*="col-md-"] {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+.moodle-grid-card img {
+    max-height: 75%;
+    max-width: 85%;
+    object-fit: contain;
+}
+
 // A readable build marker also detects a browser-discarded stylesheet tail.
-:root { --gflacso-academic-build: 2026102000; }
+:root { --gflacso-academic-build: 2026112600; }

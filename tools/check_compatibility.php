@@ -131,7 +131,7 @@ foreach ($cases as $name => $settings) {
     if ($name === 'uploaded' && !str_contains($source, 'uploaded-marker')) {
         throw new Exception('Uploaded preset was not loaded');
     }
-    if ($name === 'configured' && strpos($source, '$primary: #663399') > strpos($source, '$primary: hsl')) {
+    if ($name === 'configured' && strpos($source, '$primary: #663399') > strpos($source, '$primary: #3478cb !default')) {
         throw new Exception('Raw initial SCSS must precede default palette derivation');
     }
     $compiler = new core_scss();
@@ -142,7 +142,7 @@ foreach ($cases as $name => $settings) {
     if (str_contains($servedcss, 'Problem detected during CSS minimisation')) {
         throw new Exception('Moodle minifier failed');
     }
-    if (!str_contains($servedcss, '--gflacso-academic-build:2026102000')) {
+    if (!str_contains($servedcss, '--gflacso-academic-build:2026112600')) {
         throw new Exception('Build marker missing from the served CSS');
     }
     if ($outputdir !== null) {

@@ -57,32 +57,36 @@ $colors: map-merge(("blue": $blue,
         $colors
 );
 
-$primary: hsl(213, 59%, 50%) !default;
+$primary: #3478cb !default;
 
 // Derivados del color primario
-$primary-1: lighten($primary, 10%) !default; // Color primario más claro
-$primary-2: lighten($primary, 25%) !default; // Color primario aún más claro
-$primary-3: lighten($primary, 40%) !default; // Color primario muy claro
-$primary-a: saturate($primary, 20%) !default; // Color primario más saturado
+$primary-1: scale-color($primary, $saturation: -46%, $lightness: 25%) !default; // #819cbe - Más claro
+$primary-2: scale-color($primary, $saturation: -46%, $lightness: 60%) !default; // #bccadc - Aún más claro
+$primary-3: scale-color($primary, $saturation: -47%, $lightness: 90%) !default; // #eef2f6 - Muy claro
+$primary-a: scale-color($primary, $saturation: 50%) !default;                    // #1a75e5 - Más saturado
+// 75% de transparencia (25% de opacidad -> #3478cb40)
+$primary-75: scale-color($primary, $alpha: -75%) !default;
 
-$background-1: $primary-3 !default;
-$background-2: rgba($primary-3, 0.4) !default; // Color de fondo secundario con opacidad
-$background-3: hsla(45, 100%, 38%, 0.3) !default;
+$background-1: $primary-3 !default;              // #eef2f6
+$background-2: rgba($primary-3, 0.4) !default;   // #eef2f666 - Color de fondo secundario con opacidad
+$background-3: hsla(45, 100%, 38%, 0.3) !default; // #c291004c
 
-$secondary: hsl(333, 59%, 50%) !default;
+$secondary: #cb3478 !default;
 
 // Derivados del color secundario
-$secondary-a: rgba($secondary, 0.8) !default; // Color secundario con opacidad
-$secondary-1: lighten($secondary, 10%) !default; // Color secundario más claro
-$secondary-2: lighten($secondary, 25%) !default; // Color secundario aún más claro
-$secondary-3: lighten($secondary, 40%) !default; // Color secundario muy claro
+$secondary-dark: scale-color($secondary, $lightness: -30%) !default; // #8e2454 - Color secundario más oscuro
+$secondary-a: rgba($secondary, 0.8) !default;                        // #cb3478cc - Color secundario con 80% de opacidad
+$secondary-1: scale-color($secondary, $lightness: 15%) !default;     // #d3528c - Color secundario más claro
+$secondary-2: scale-color($secondary, $lightness: 39%) !default;     // #df83ad - Color secundario aún más claro
+$secondary-3: scale-color($secondary, $lightness: 90%) !default;     // #faebf1 - Color secundario muy claro
 
-$flacso: hsl(213, 59%, 19%) !default;
+// Color flacso base: #142e4d (hsl(213, 59%, 19%))
+$flacso: #142e4d !default;
 
 // Derivados del color flacso
-$flacso-1: lighten($flacso, 10%) !default; // Color flacso más claro
-$flacso-2: lighten($flacso, 30%) !default; // Color flacso más claro
-$flacso-3: lighten($flacso, 60%) !default; // Color flacso muy claro
+$flacso-1: scale-color($flacso, $lightness: 12%) !default; // #1e4674 - Color flacso más claro
+$flacso-2: scale-color($flacso, $lightness: 37%) !default; // #3476c6 - Color flacso aún más claro
+$flacso-3: scale-color($flacso, $lightness: 86%) !default; // #d1e1f3 - Color flacso muy claro
 
 $base: $flacso !default;
 
@@ -184,3 +188,7 @@ $navbar-dark-color: rgba($white, 0.6) !default;
 // Shared Boost geometry: the layout, drawer anchors and controls use these too.
 $navbar-height: 62px !default;
 $course-content-maxwidth: 1000px !default;
+
+// Boost 5.3 descuenta el padding del contenido (23px) al anclar los cajones.
+// Con 24px, el borde del cajón también queda fuera de la tarjeta principal.
+$drawer-content-gap: 24px !default;
