@@ -6,12 +6,11 @@ const [fixture,css,out]=process.argv.slice(2).map(x=>path.resolve(x));
 fs.mkdirSync(out,{recursive:true});
 fs.copyFileSync(css,path.join(out,'moodle-503-default.css'));
 for(const f of ['services.js','drawers.js'])fs.copyFileSync(path.join(fixture,f),path.join(out,f));
-fs.copyFileSync(path.join(__dirname,'../javascript/drawer_toggles.js'),path.join(out,'drawer_toggles.js'));
 const header='<header id="page-header" class="header-maxwidth"><div class="w-100"><div class="d-flex flex-wrap"><div id="page-navbar"><nav aria-label="Ruta"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#">Mis cursos</a></li><li class="breadcrumb-item"><a href="#">Curso de formación con un nombre institucional extenso para comprobar la navegación responsive</a></li><li class="breadcrumb-item"><a href="#">Unidad de trabajo y actividades de aprendizaje</a></li><li class="breadcrumb-item">Diario de clase</li></ol></nav></div></div><div class="page-header-headings"><h1 class="h2 mb-0">Diario de clase</h1></div></div></header>';
 const plugin='<style>.btn.local-accessibility-launcher{position:fixed;inset-block-end:80px;inset-inline-end:24px;z-index:1050;inline-size:44px;block-size:44px;border-radius:50%;padding:0}</style>';
 let html=fs.readFileSync(path.join(fixture,'fixture.html'),'utf8').replace(/<header id="page-header"[\s\S]*?<\/header>/,header)
 .replace('</head>',plugin+'</head>')
-.replace('</body>','<button class="btn local-accessibility-launcher" aria-label="Accesibilidad"><svg width="20" height="20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor"/></svg></button><script src="drawer_toggles.js"></script></body>');
+.replace('</body>','<button class="btn local-accessibility-launcher" aria-label="Accesibilidad"><svg width="20" height="20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor"/></svg></button></body>');
 fs.writeFileSync(path.join(out,'fixture.html'),html);
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH}:{}),args:['--no-sandbox']});
@@ -50,5 +49,5 @@ fs.writeFileSync(path.join(out,'fixture.html'),html);
  // Live resize with a more deeply wrapped trail, without reloading the page.
  await page.setViewportSize({width:1920,height:900});await page.goto('file://'+out+'/fixture.html');await settle();
  await page.setViewportSize({width:768,height:900});await settle();const m=await metrics();for(const t of m.toggles)assert(t.rect.y>=m.crumb.bottom+8,'resize measures wrapped trail');
- assert(overlaps>0,'test must exercise actual menu/launcher overlap');assert.deepEqual(errors,[]);await browser.close();console.log('PASS '+count+' viewport/scroll states, 7-width keyboard drawer cycles, dropdown stacking and responsive remeasurement');
+ assert.equal(overlaps,0,'profile menu and launcher occupy separate areas');assert.deepEqual(errors,[]);await browser.close();console.log('PASS '+count+' viewport/scroll states, 7-width keyboard drawer cycles, dropdown stacking and responsive remeasurement');
 })().catch(e=>{console.error(e);process.exit(1)});

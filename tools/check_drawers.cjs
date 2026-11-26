@@ -44,7 +44,8 @@ let html=Mustache.render(template,context,{
  'core/local/toast/wrapper':''
 });
 html=html.replace('</body>','<script src="./services.js"></script><script src="./drawers.js"></script></body>');
-fs.writeFileSync(output+'/fixture.html',html);
+const themeScript=fs.readFileSync(path.join(__dirname,'../javascript/drawer_toggles.js'),'utf8');
+fs.writeFileSync(output+'/fixture.html',html.replace('</body>',()=>'<script>'+themeScript+'</script></body>'));
 fs.copyFileSync(base+'/amd/build/drawers.min.js',output+'/drawers.js');
 fs.writeFileSync(output+'/services.js', String.raw`
 // Only external services are doubled; the drawer controller is Moodle's real AMD module.
@@ -96,6 +97,11 @@ const {chromium}=require('playwright');
      assert(d.b.x>=d.r.x-1&&d.b.right<=d.r.right+1&&d.b.y>=d.r.y-1&&d.b.bottom<=d.r.bottom+1,tag+' close button outside drawer '+JSON.stringify(d));
      assert(d.header.y>=d.r.y-1,tag+' header outside drawer');
      assert(d.client>10&&d.scroll>d.client,tag+' missing inner scroll');
+     if(width>=992){
+      assert(Math.abs(d.r.y-m.nav.bottom)<1,tag+' drawer flush below navbar');
+      assert(Math.abs(side==='left'?d.r.x:d.r.right-width)<1,tag+' drawer flush with viewport edge');
+      assert.equal(d.r.w,side==='left'?285:315,tag+' drawer width');
+     }
      if(width>=992)assert(side==='left'?d.r.right<=m.main.x+1:d.r.x>=m.main.right-1,tag+' drawer overlaps main');
     }
     if(width===1440&&layout.includes('mydashboard')&&['none','right','both'].includes(state))await page.screenshot({path:output+'/after-'+state+'.png'});

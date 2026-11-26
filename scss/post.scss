@@ -571,12 +571,47 @@ code,
     }
 }
 
-// Boost 5.3's generic .drawer rule resets the mobile top offset to zero.
-// Keep the close controls below Academic's persistent institutional header.
-@include media-breakpoint-down(lg) {
-    .drawer[data-region="fixed-drawer"] {
-        top: $navbar-height;
-        height: calc(100% - #{$navbar-height});
+// Cooperación 5.3: paneles de borde a borde bajo la barra institucional.
+.drawer[data-region="fixed-drawer"] {
+    top: var(--academic-navbar-bottom, #{$navbar-height});
+    height: calc(100% - var(--academic-navbar-bottom, #{$navbar-height}));
+}
+
+.drawer-left .drawerheadertop,
+.drawer-left .drawercontrols {
+    background-color: $primary-3;
+}
+
+@include media-breakpoint-up(lg) {
+    #page-wrapper .drawer[data-region="fixed-drawer"] {
+        top: var(--academic-navbar-bottom, #{$navbar-height});
+        height: calc(100% - var(--academic-navbar-bottom, #{$navbar-height}));
+        max-height: calc(100% - var(--academic-navbar-bottom, #{$navbar-height}) - var(--sticky-footer-total-height, 0px));
+        padding-bottom: 0;
+
+        .drawerheader { padding-top: 0; }
+        .drawerheadertop { height: $navbar-height; padding-block: 0; }
+        .drawercontent { min-height: 0; }
+    }
+
+    // Boost recalcula los anclajes con :has() para cada combinación de cajones.
+    // Fijar ambos lados también mantiene el panel cerrado dentro del viewport.
+    #page-wrapper .drawer.drawer-left {
+        left: 0 !important;
+        right: auto !important;
+    }
+
+    #page-wrapper .drawer.drawer-right {
+        right: 0 !important;
+        left: auto !important;
+    }
+
+    #page-wrapper #page.drawers {
+        width: auto;
+        min-width: 0;
+        &.show-drawer-left { margin-left: $drawer-left-width; }
+        &.show-drawer-right { margin-right: $drawer-right-width; }
+        .main-inner { min-width: 0; }
     }
 }
 
@@ -614,8 +649,8 @@ code,
     }
 
     .drawer-toggler.drawer-left-toggle {
-        left: 0;
-        right: auto;
+        left: 0 !important;
+        right: auto !important;
 
         .btn {
             border-radius: 0 0.5rem 0.5rem 0;
@@ -623,8 +658,8 @@ code,
     }
 
     .drawer-toggler.drawer-right-toggle {
-        left: auto;
-        right: 0;
+        left: auto !important;
+        right: 0 !important;
 
         .btn {
             border-radius: 0.5rem 0 0 0.5rem;
@@ -633,7 +668,7 @@ code,
 
     @include media-breakpoint-up(md) {
         .drawer-toggler {
-            top: var(--academic-drawer-toggle-top, calc(#{$navbar-height} + 5rem));
+            top: var(--academic-drawer-toggle-top, calc(#{$navbar-height} + 10px));
         }
     }
 }
@@ -6700,9 +6735,7 @@ img.userpicture {
 
 .local-accessibility-buttoncontainer {
     position: fixed;
-    bottom: auto !important;
-    right: 2rem;
-    top: 7rem;
+
 
     .fa {
         font-size: 2rem;
@@ -6734,7 +6767,7 @@ img.userpicture {
 @media screen and (max-width: 849px) {
     .local-accessibility-buttoncontainer {
         top: auto;
-        bottom: 0.5rem !important;
+        bottom: 0.5rem;
         z-index: 10;
         left: calc(50% - 2rem);
     }
@@ -9722,47 +9755,28 @@ body.path-course-view .activity-item {
     border-radius: 0;
 }
 
-// Keep the legacy launcher below the navbar stacking context too.
-body .local-accessibility-buttoncontainer { z-index: $zindex-fixed - 1; }
-
-// The current local_accessibility plugin renders a launcher button directly,
-// replacing the old buttoncontainer. Keep its controls and native panel intact.
-body .btn.local-accessibility-launcher {
+// El lanzador queda junto al contenido, por debajo de las pestañas de apertura.
+body .btn.local-accessibility-launcher,
+body .local-accessibility-buttoncontainer {
     position: fixed;
     z-index: $zindex-fixed - 1;
-    top: calc(#{$navbar-height} + 4rem);
-    bottom: auto;
+    top: auto;
+    bottom: calc(5rem + var(--sticky-footer-total-height, 0px));
     left: auto;
-    right: 2rem;
+    right: 1.5rem;
 }
-@include media-breakpoint-up(lg) {
-    body:has(#page.drawers.show-drawer-right) .local-accessibility-launcher,
-    body:has(#page.drawers.show-drawer-right) .local-accessibility-buttoncontainer {
-        @if function-exists(drawer-right-anchor) {
-            right: calc(100% - #{drawer-right-anchor($drawer-toggle-reserve, $drawer-right-reserve)} + 1rem);
-        } @else {
-            right: calc(100% - #{$drawer-anchor-solo-right-open} + 1rem);
-        }
-    }
-    body:has(#page.drawers.show-drawer-left.show-drawer-right) .local-accessibility-launcher,
-    body:has(#page.drawers.show-drawer-left.show-drawer-right) .local-accessibility-buttoncontainer {
-        @if function-exists(drawer-right-anchor) {
-            right: calc(100% - #{drawer-right-anchor($drawer-left-reserve, $drawer-right-reserve)} + 1rem);
-        } @else {
-            right: calc(100% - #{$drawer-anchor-both-right} + 1rem);
-        }
+
+@media (min-width: 850px) {
+    body:has(#page.drawers.show-drawer-right) {
+        .btn.local-accessibility-launcher,
+        .local-accessibility-buttoncontainer { right: calc(#{$drawer-right-width} + 1.5rem); }
     }
 }
-@media (min-width: 850px) and (max-width: 991.98px) {
-    body:has(#page.drawers.show-drawer-right) .local-accessibility-launcher,
-    body:has(#page.drawers.show-drawer-right) .local-accessibility-buttoncontainer {
-        right: calc(#{$drawer-right-width} + 1rem);
-    }
-}
+
 @media (max-width: 849px) {
-    body .btn.local-accessibility-launcher {
+    body .btn.local-accessibility-launcher,
+    body .local-accessibility-buttoncontainer {
         z-index: $zindex-sticky - 1;
-        top: auto;
         bottom: .5rem;
         left: 1rem;
         right: auto;
@@ -9805,4 +9819,4 @@ body .btn.local-accessibility-launcher {
 }
 
 // A readable build marker also detects a browser-discarded stylesheet tail.
-:root { --gflacso-academic-build: 2026112600; }
+:root { --gflacso-academic-build: 2026112601; }

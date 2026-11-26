@@ -26,7 +26,7 @@ for(const width of [390,768,900,1024,1440,1920]){
   const r=await page.evaluate(()=>{const b=document.querySelector('.local-accessibility-launcher'),h=document.querySelector('#page-header h1'),d=document.querySelector('.drawer-right');return {b:b.getBoundingClientRect().toJSON(),d:d.getBoundingClientRect().toJSON(),bg:getComputedStyle(h).backgroundColor,border:getComputedStyle(h).borderLeftWidth,after:getComputedStyle(h,'::after').display,z:getComputedStyle(b).zIndex}});
   assert(r.bg.endsWith(', 0)'), 'admin heading plain');assert.equal(r.border,'0px');assert.equal(r.after,'none');
   assert(r.b.x>=0&&r.b.right<=width,'launcher in viewport');
-  if(width>=850){assert(r.b.y<220,'launcher restored near header');if(right)assert(r.b.right<=r.d.x-8,'launcher clears actual drawer anchor '+JSON.stringify({width,left,right,r}));}
+  if(width>=850){assert(r.b.y>450,'launcher below drawer opening controls');if(right)assert(r.b.right<=r.d.x-8,'launcher clears actual drawer anchor '+JSON.stringify({width,left,right,r}));}
   else if(right)assert(Number(r.z)<1040,'launcher below mobile modal drawer');
  }
  await page.screenshot({path:path.join(out,'admin-'+width+'.png')});

@@ -1,6 +1,4 @@
-/* Keep only the closed-drawer tabs clear of Academic's responsive navigation.
- * Boost retains ownership of drawer geometry, state, focus and scrolling.
- */
+/* Measure the fixed navbar and wrapped breadcrumbs. Boost handles toggling and focus. */
 (function() {
     'use strict';
     const init = function() {
@@ -14,14 +12,17 @@
         let previous = '';
         const update = function() {
             frame = 0;
+            const navBottom = navbar ? navbar.getBoundingClientRect().bottom : 0;
+            if (navBottom > 0) {
+                page.parentElement.style.setProperty('--academic-navbar-bottom', Math.ceil(navBottom) + 'px');
+            }
             if (!window.matchMedia('(min-width: 768px)').matches) {
                 page.style.removeProperty('--academic-drawer-toggle-top');
                 previous = '';
                 return;
             }
             const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-            const navBottom = navbar ? Math.max(0, navbar.getBoundingClientRect().bottom) : 0;
-            let top = navBottom + rem;
+            let top = navBottom + 10;
             if (header) {
                 // Breadcrumbs can wrap after a resize, font change or drawer transition.
                 header.querySelectorAll('#page-navbar, .breadcrumb').forEach(function(element) {
