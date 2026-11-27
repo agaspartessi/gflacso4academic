@@ -142,8 +142,9 @@ foreach ($cases as $name => $settings) {
     if (str_contains($servedcss, 'Problem detected during CSS minimisation')) {
         throw new Exception('Moodle minifier failed');
     }
-    if (!str_contains($servedcss, '--gflacso-academic-build:2026112601')) {
-        throw new Exception('Build marker missing from the served CSS');
+    if (!str_contains($servedcss, '.question_table') ||
+            ($name === 'configured' && !str_contains($servedcss, '.raw-post-once'))) {
+        throw new Exception('Final questionnaire styles or configured Raw SCSS missing');
     }
     if ($outputdir !== null) {
         file_put_contents($outputdir . "/$branch-$name.served.css", $servedcss);
